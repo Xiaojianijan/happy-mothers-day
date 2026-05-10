@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>母亲节快乐 - 给妈妈的信</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            background-color: #fdfaf1;
+            font-family: 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #cover-container {
+            position: absolute;
+            z-index: 100;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            background-color: #fdfaf1;
+        }
+
+        #cover-image {
+            width: 90%;
+            max-width: 500px;
+            height: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 12px;
+        }
+
+        .opened {
+            opacity: 0;
+            transform: translateY(-100%) scale(1.1);
+            pointer-events: none;
+        }
+
+        #bg-decorations {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 2s;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ffb4a2;
+            font-size: 20px;
+            user-select: none;
+            animation: floatUp 4s linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        #letter-container {
+            position: relative;
+            width: 85%;
+            max-width: 600px;
+            padding: 40px 30px;
+            line-height: 2.2;
+            color: #5a4a42;
+            font-size: 1.05rem;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(212, 163, 115, 0.1);
+            backdrop-filter: blur(8px);
+            /* 增加垂直方向的滚动支持，防止文字过多显示不全 */
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        #letter-text {
+            word-wrap: break-word;
+            white-space: normal;
+            text-align: justify;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.2em;
+            background-color: #d4a373;
+            animation: blink 0.8s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .click-hint {
+            margin-top: 25px;
+            color: #d4a373;
+            font-weight: bold;
+            letter-spacing: 2px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <audio id="bgm" loop>
+        <source src="bgm.m4a" type="audio/mp4">
+    </audio>
+
+    <div id="bg-decorations"></div>
+
+    <div id="cover-container" onclick="openLetter()">
+        <img src="cover.png" id="cover-image" alt="Happy Mother's Day">
+        <div class="click-hint">「 点击开启惊喜 」</div>
+    </div>
+
+    <div id="letter-container">
+        <div id="letter-text"></div><span id="cursor" class="cursor"></span>
+    </div>
+
+    <script>
+        const letterContent = `最亲爱的妈妈：
+
+见信好。
+
+今天是母亲节，在这张亲手为你制作的卡片里，我想和你聊聊那些平日里被电话线缩减了的真心话。
+
+你总是隔三差五叮嘱我“要减肥、要好好学习、要过得开心”。以前总觉得是唠叨，现在一个人在外久了，才发现这简简单单的九个字，才是一个人生活最扎实的底色。
+
+关于“减肥”，我最近真的在认真听话。我开始享受那种流汗后的疲惫感，以前总觉得外卖方便，现在我会有意识地推掉那些油腻的聚餐，给自己准备清淡一点的晚餐。当肌肉在酸痛后变得紧实，当我不再需要靠熬夜和高糖来提神，我才发现，自律带来的那种轻盈感，就是你一直希望我拥有的健康。
+
+关于“学习”，请你放心。深夜台灯下的安静，是我最有安全感的时候。我学着沉下心去打磨每一个细节，不再像以前那样浮躁。每当我弄懂一个复杂的逻辑，或者在空白的文档上敲下深思熟虑后的文字，我都会想起你说的：脚踏实地走过的路，每一步都算数。
+
+而关于“要开心”，我也在慢慢领悟。开心不是非要有天大的喜事，而是傍晚路过操场时的一抹夕阳，是耳机里刚好切到一首喜欢的歌，是哪怕生活再忙，也能给自己泡一杯热茶的间隙。我正学着像你一样，把平凡的日子过出温情来。
+
+其实，我真的很想念家。想念清晨厨房里铲子碰撞锅底的声音，想念你系着围裙忙碌的背影，想念那种不需要开口，只要在家里坐着就无比安心的感觉。
+
+感谢你这么多年的付出，不仅给了我生命，更给了我对抗世界的底气。母亲节快乐！今天请你只做你自己，做一个快乐的、美丽的、被爱包围的女性。
+
+愿岁月对你温柔以待，愿你每天都有好心情。
+
+永远爱你的：多多
+2026年5月10日`;
+
+        let index = 0;
+        const textElement = document.getElementById('letter-text');
+        const bgm = document.getElementById('bgm');
+        const decoLayer = document.getElementById('bg-decorations');
+        const container = document.getElementById('letter-container');
+
+        function openLetter() {
+            document.getElementById('cover-container').classList.add('opened');
+            decoLayer.style.opacity = "1";
+            bgm.play().catch(e => console.log("Audio play failed"));
+            setInterval(createHeart, 500);
+            setTimeout(typeWriter, 1200);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️'; 
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            decoLayer.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+
+        function typeWriter() {
+            if (index < letterContent.length) {
+                let char = letterContent.charAt(index);
+                if (char === '\n') {
+                    textElement.innerHTML += '<br>';
+                } else {
+                    textElement.innerHTML += char;
+                }
+                index++;
+                
+                // 自动滚动到底部，确保能看到正在打出的字
+                container.scrollTop = container.scrollHeight;
+                
+                setTimeout(typeWriter, 120); 
+            } else {
+                document.getElementById('cursor').style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
